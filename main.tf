@@ -17,10 +17,16 @@ locals {
     for section in local.sections_data_list :
     section.section_name => section
   }
-  # Convert rules to map for provider schema compatibility
+  # Convert rules to map for provider schema compatibility. enabled/description
+  # are Optional+Computed in the move-rule schema and the provider always writes
+  # the live API value into rule_data post-apply, so supply them here (from the
+  # created rule) to avoid a "was null, but now ..." inconsistent-result on apply.
   rules_data = {
     for rule in local.tls_rules_json.data.policy.tlsInspect.policy.rules_in_sections :
-    rule.rule_name => rule
+    rule.rule_name => merge(rule, {
+      enabled     = cato_tls_rule.rules[rule.rule_name].rule.enabled
+      description = cato_tls_rule.rules[rule.rule_name].rule.description
+    })
   }
 }
 

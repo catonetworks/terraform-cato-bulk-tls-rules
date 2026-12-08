@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.5 (2026-12-07)
+
+### Fixes
+- Merge `enabled`/`description` from the created `cato_tls_rule` into `rules_data`. Both
+  are Optional+Computed in the move-rule schema and the provider writes the live API value
+  post-apply, which otherwise produced a "was null, but now ..." inconsistent-result on apply.
+
 ## 0.0.4 (2026-12-01)
 
 ### Changes
