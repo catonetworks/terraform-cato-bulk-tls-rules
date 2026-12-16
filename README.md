@@ -28,7 +28,7 @@ module "bulk_tls_rules" {
   source = "catonetworks/bulk-tls-rules/cato"
   
   tls_rules_json_file_path = "./config_data/all_tls_rules_and_sections_11484.json"
-  section_to_start_after_id = "existing-section-id" # Optional
+  section_id_to_start_after = "existing-section-id" # Optional
 }
 ```
 
@@ -230,7 +230,7 @@ The final policy structure will be:
 ### Parameters
 
 - `tls_rules_json_file_path`: Path to your JSON configuration file
-- `section_to_start_after_id`: (Optional) ID of an existing section after which to insert the new sections
+- `section_id_to_start_after`: (Optional) ID of an existing section after which to insert the new sections
 
 ## Working with Existing Rules (Brownfield Deployments)
 
@@ -552,15 +552,16 @@ These example outputs demonstrate various practical applications:
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.13 |
-| <a name="requirement_cato"></a> [cato](#requirement\_cato) | >= 2.0.0 |
+| <a name="requirement_cato"></a> [cato](#requirement\_cato) | >= 2.0.1 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_cato"></a> [cato](#provider\_cato) | >= 2.0.0 |
+| ---- | ------- |
+| <a name="provider_cato"></a> [cato](#provider\_cato) | 2.1.0 |
+| <a name="provider_terraform"></a> [terraform](#provider\_terraform) | n/a |
 
 ## Modules
 
@@ -569,23 +570,25 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [cato_bulk_tls_move_rule.all_if_rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/bulk_tls_move_rule) | resource |
 | [cato_tls_rule.rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/tls_rule) | resource |
 | [cato_tls_section.sections](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/tls_section) | resource |
+| [terraform_data.guard_empty_policy](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_allow_empty_policy"></a> [allow\_empty\_policy](#input\_allow\_empty\_policy) | Safety guard: fail planning when the policy JSON contains 0 rules unless explicitly allowed. Protects against a truncated or wrong-tenant export destroying the live policy. Set true only for intentional greenfield/teardown. | `bool` | `false` | no |
-| <a name="input_section_to_start_after_id"></a> [section\_to\_start\_after\_id](#input\_section\_to\_start\_after\_id) | The ID of the section after which to start adding rules. | `string` | `null` | no |
+| <a name="input_import_from_ids"></a> [import\_from\_ids](#input\_import\_from\_ids) | Brownfield adoption toggle. When true, this module's sections, rules,<br/>sub-policies, and sub-rules are IMPORTED from their existing Cato ids (read<br/>from the same rules JSON export this module already parses) instead of being<br/>created -- adopting a tenant that already contains these objects. When false<br/>(default) the module creates them normally. Requires Terraform >= 1.16.0<br/>(import blocks inside modules). | `bool` | `false` | no |
+| <a name="input_section_id_to_start_after"></a> [section\_id\_to\_start\_after](#input\_section\_id\_to\_start\_after) | The ID of the section after which to start adding rules. | `string` | `null` | no |
 | <a name="input_tls_rules_json_file_path"></a> [tls\_rules\_json\_file\_path](#input\_tls\_rules\_json\_file\_path) | Path to the json file containing the ifw rule data. | `string` | n/a | yes |
 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_allow_rules"></a> [allow\_rules](#output\_allow\_rules) | List of rules with ALLOW action |
 | <a name="output_block_rules"></a> [block\_rules](#output\_block\_rules) | List of rules with BLOCK action |
 | <a name="output_bulk_move_operation"></a> [bulk\_move\_operation](#output\_bulk\_move\_operation) | Details of the bulk move operation |
